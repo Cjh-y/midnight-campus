@@ -17,6 +17,20 @@
 
 ## 快速开始
 
+### 单文件版本（最简单）
+
+直接双击打开或在 Chrome 中拖入：
+
+**[midnight-campus.html](midnight-campus.html)** · 约 910 KB
+
+该文件已将 Three.js、CSS、场景、材质、音乐与全部逻辑内联，**无需安装依赖或启动服务器，断网也能运行**。已在 Chrome 中通过 `file://` 实际加载验证。
+
+重新生成：
+
+```bash
+npm run build:single
+```
+
 ### 当前工作区（系统没有 Node 时）
 
 项目内置了便携版 Node。直接运行：
@@ -154,6 +168,9 @@ npm run preview
 │   └── smoke.mjs             # 自动化完整流程测试
 ├── screenshots/
 ├── dist/
+├── midnight-campus.html   # 可直接打开的单文件完整游戏
+├── scripts/
+│   └── build-singlefile.mjs
 ├── run.sh
 └── test.sh
 ```

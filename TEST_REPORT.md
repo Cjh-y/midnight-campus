@@ -37,6 +37,8 @@ dist/assets/index-sk1rAyoU.js   896.62 kB │ gzip: 245.54 kB
 
 生产构建通过 TypeScript 严格检查；`dist/` 已由 `vite preview` 实际加载验证，无控制台错误。
 
+单文件版本 `midnight-campus.html`（约 910 KB）也已通过 `file://` 直接加载验证：菜单、开始游戏、Web Audio 初始化、渲染与 HUD 均正常，无控制台错误。
+
 ---
 
 ## 3. 自动化验收结果
