@@ -1,0 +1,22 @@
+{
+  "name": "midnight-campus",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MIDNIGHT CAMPUS - a first-person psychological horror game",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.160.0",
+    "playwright-core": "1.49.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

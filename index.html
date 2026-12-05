@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050708" />
+    <meta name="description" content="MIDNIGHT CAMPUS — 一段发生在凌晨二点十七分的校园心理恐怖体验。" />
+    <title>MIDNIGHT CAMPUS · 午夜校园</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050708'/%3E%3Cpath d='M14 49V15h22a12 12 0 0 1 0 24H24v10z' fill='%23ded9c8'/%3E%3Cpath d='M24 24h12a3 3 0 0 1 0 6H24z' fill='%23050708'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="游戏画面"></canvas>
+
+    <div id="vignette" class="screen-fx" aria-hidden="true"></div>
+    <div id="film-grain" class="screen-fx" aria-hidden="true"></div>
+    <div id="flash-fx" aria-hidden="true"></div>
+    <div id="damage-fx" aria-hidden="true"></div>
+
+    <section id="boot-screen" class="boot-screen">
+      <div class="boot-mark">LOADING MEMORY</div>
+      <div class="boot-bar"><i id="boot-progress"></i></div>
+      <div class="boot-caption">正在重建 2016 年 11 月 3 日 · 02:17</div>
+    </section>
+
+    <section id="menu" class="menu hidden" aria-label="主菜单">
+      <div class="menu-topline">
+        <span>NIGHT SCHOOL ARCHIVE / 016</span>
+        <span class="menu-time">02:17:00</span>
+      </div>
+
+      <div class="menu-body">
+        <div class="menu-copy">
+          <p class="eyebrow">A SHORT PSYCHOLOGICAL HORROR</p>
+          <h1 class="title">
+            <span class="title-en">MIDNIGHT<br />CAMPUS</span>
+            <span class="title-cn">午夜校园</span>
+          </h1>
+          <p class="tagline">有些夜晚从未结束。<br />有些人，一直留在原地。</p>
+
+          <nav class="menu-actions" aria-label="游戏菜单">
+            <button id="btn-start" class="menu-button primary" type="button">
+              <span>开始游戏</span><small>ENTER CAMPUS</small>
+            </button>
+            <button id="btn-controls" class="menu-button" type="button">
+              <span>操作说明</span><small>CONTROLS</small>
+            </button>
+            <button id="btn-settings" class="menu-button" type="button">
+              <span>设置</span><small>SETTINGS</small>
+            </button>
+            <button id="btn-exit" class="menu-button" type="button">
+              <span>离开校园</span><small>EXIT</small>
+            </button>
+          </nav>
+        </div>
+
+        <aside class="menu-case">
+          <div class="case-line"></div>
+          <p class="case-label">CASE FILE · 遗失学生</p>
+          <p class="case-name">林 夏</p>
+          <p class="case-meta">女 · 17 岁 · 高二（3）班<br />最后出现：2016.11.03  02:17</p>
+          <p class="case-quote">“那天晚上，走廊里只有我们两个人的脚步声。”</p>
+          <div class="case-stamp">UNRESOLVED</div>
+        </aside>
+      </div>
+
+      <div class="menu-footer">
+        <span>建议佩戴耳机 · 包含闪烁灯光与心理恐怖内容</span>
+        <span>WASD MOVE · MOUSE LOOK · E INTERACT · F FLASHLIGHT</span>
+      </div>
+      <div id="menu-cursor-light" aria-hidden="true"></div>
+    </section>
+
+    <section id="controls-modal" class="modal hidden" aria-label="操作说明">
+      <div class="modal-panel narrow">
+        <button class="modal-close" data-close="controls-modal" aria-label="关闭">×</button>
+        <p class="panel-kicker">CONTROLS</p>
+        <h2>操作说明</h2>
+        <div class="control-grid">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></div>
+          <div><kbd>鼠标</kbd><span>观察</span></div>
+          <div><kbd>Shift</kbd><span>奔跑（消耗体力）</span></div>
+          <div><kbd>F</kbd><span>开关手电筒</span></div>
+          <div><kbd>E</kbd><span>调查 / 交互</span></div>
+          <div><kbd>Esc</kbd><span>暂停 / 释放鼠标</span></div>
+        </div>
+        <p class="modal-note">靠近可调查的物体时，画面中会出现光点与提示。阅读文件时按 <kbd>E</kbd> 或点击关闭。</p>
+      </div>
+    </section>
+
+    <section id="settings-modal" class="modal hidden" aria-label="设置">
+      <div class="modal-panel narrow">
+        <button class="modal-close" data-close="settings-modal" aria-label="关闭">×</button>
+        <p class="panel-kicker">SYSTEM</p>
+        <h2>设置</h2>
+
+        <div class="setting-row">
+          <div><label>画面质量</label><small>重启后生效的部分特效会自动应用</small></div>
+          <div class="segmented" role="group" aria-label="画面质量">
+            <button data-quality="high" type="button">高</button>
+            <button data-quality="medium" type="button">中</button>
+            <button data-quality="low" type="button">低</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div><label for="volume">主音量</label><small id="volume-value">70%</small></div>
+          <input id="volume" type="range" min="0" max="100" value="70" />
+        </div>
+
+        <div class="setting-row">
+          <div><label for="sensitivity">鼠标灵敏度</label><small id="sensitivity-value">1.0</small></div>
+          <input id="sensitivity" type="range" min="30" max="220" value="100" />
+        </div>
+
+        <div class="setting-row switch-row">
+          <div><label for="grain-toggle">胶片颗粒</label><small>建议保持开启</small></div>
+          <input id="grain-toggle" class="switch" type="checkbox" checked />
+        </div>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden">
+      <div id="reticle" class="reticle"><span></span></div>
+      <div class="hud-clock"><span id="clock-time">02:17</span><small>NOV 03 · 2016</small></div>
+      <div class="objective">
+        <p>当前目标</p>
+        <div><i></i><span id="objective-text">进入校园</span></div>
+      </div>
+      <div id="interact-prompt" class="interact-prompt hidden"><kbd>E</kbd><span id="interact-text">调查</span></div>
+      <div id="subtitle" class="subtitle hidden"><span class="subtitle-speaker" id="subtitle-speaker"></span><span id="subtitle-text"></span></div>
+      <div id="stamina-wrap" class="stamina-wrap"><span>STAMINA</span><i><b id="stamina-bar"></b></i></div>
+      <div id="toast" class="toast hidden"></div>
+      <div id="chapter-card" class="chapter-card hidden"><span id="chapter-kicker"></span><strong id="chapter-title"></strong></div>
+    </div>
+
+    <section id="doc-modal" class="modal doc-modal hidden" aria-label="文件">
+      <div class="doc-paper">
+        <div class="doc-pin"></div>
+        <p id="doc-kicker" class="doc-kicker">档案</p>
+        <h2 id="doc-title">—</h2>
+        <div id="doc-body" class="doc-body"></div>
+        <button id="doc-close" class="doc-close" type="button"><kbd>E</kbd> 放回</button>
+      </div>
+    </section>
+
+    <section id="exit-screen" class="pause-screen hidden" aria-label="离开游戏">
+      <div class="pause-panel">
+        <p class="panel-kicker">THANK YOU FOR PLAYING</p>
+        <h2>离开校园</h2>
+        <p class="pause-sub">雨还在下。你可以关闭这个标签页了。</p>
+        <div class="pause-actions">
+          <button id="btn-exit-back" class="menu-button primary" type="button"><span>返回标题</span><small>MAIN MENU</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pause" class="pause-screen hidden" aria-label="暂停菜单">
+      <div class="pause-panel">
+        <p class="panel-kicker">INTERMISSION</p>
+        <h2>暂停</h2>
+        <p class="pause-sub">02:17 仍在继续。</p>
+        <div class="pause-actions">
+          <button id="btn-resume" class="menu-button primary" type="button"><span>继续游戏</span><small>RESUME</small></button>
+          <button id="btn-pause-settings" class="menu-button" type="button"><span>设置</span><small>SETTINGS</small></button>
+          <button id="btn-quit" class="menu-button" type="button"><span>返回标题</span><small>QUIT</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ending" class="ending hidden" aria-label="结局">
+      <div class="ending-grain"></div>
+      <div class="ending-content">
+        <p class="panel-kicker">02:18 AM · NOVEMBER 3RD</p>
+        <h2 id="ending-title">雨停了。</h2>
+        <p id="ending-text"></p>
+        <div class="ending-rule"></div>
+        <p id="ending-epilogue" class="ending-epilogue"></p>
+        <div class="ending-actions">
+          <button id="btn-ending-restart" class="menu-button primary" type="button"><span>再次进入</span><small>REPLAY</small></button>
+          <button id="btn-ending-menu" class="menu-button" type="button"><span>返回标题</span><small>MAIN MENU</small></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="click-to-play" class="click-to-play hidden"><p>点击画面重新获得视角控制</p><small>ESC 暂停</small></div>
+
+    <noscript>本游戏需要启用 JavaScript 与 WebGL。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
